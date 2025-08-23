@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TGG Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-body">
+  <div class="login-container">
+    <div class="alien">👽</div>
+    <h1>TGG PC Check</h1>
+    <p>Ingresa tu clave para continuar</p>
+    <input type="text" id="keyInput" placeholder="Clave">
+    <button onclick="checkKey()">Entrar</button>
+    <p id="msg"></p>
+  </div>
+  <script>
+    const { ipcRenderer } = require('electron');
+
+    function checkKey() {
+      const key = document.getElementById('keyInput').value.trim();
+      ipcRenderer.send('check-key', key);
+    }
+
+    ipcRenderer.on('key-result', (event, result) => {
+      if (!result.success) {
+        document.getElementById('msg').innerText = "Clave inválida";
+      }
+    });
+  </script>
+</body>
+</html>
